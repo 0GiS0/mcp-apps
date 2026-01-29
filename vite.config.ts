@@ -1,12 +1,14 @@
 import { defineConfig } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
+import { readdirSync, existsSync } from "fs";
+import { join } from "path";
 
-// HTML entries to build as single files
-export const entries = [
-  "src/apps/mcp-app/index.html",
-  "src/apps/video-render/index.html",
-  "src/apps/channel-profile/index.html",
-];
+// Auto-detect HTML entries in src/apps/*/index.html
+const appsDir = "src/apps";
+export const entries = readdirSync(appsDir, { withFileTypes: true })
+  .filter((dirent) => dirent.isDirectory())
+  .map((dirent) => join(appsDir, dirent.name, "index.html"))
+  .filter((path) => existsSync(path));
 
 // When BUILD_ENTRY is set, build only that entry (for single-file output)
 const buildEntry = process.env.BUILD_ENTRY;
