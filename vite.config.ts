@@ -5,6 +5,7 @@ import { viteSingleFile } from "vite-plugin-singlefile";
 export const entries = [
   "src/apps/mcp-app/index.html",
   "src/apps/video-render/index.html",
+  "src/apps/channel-profile/index.html",
 ];
 
 // When BUILD_ENTRY is set, build only that entry (for single-file output)

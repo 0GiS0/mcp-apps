@@ -5,7 +5,7 @@ console.log("Starting MCP App server...");
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from 'zod';
-import { searchVideo } from './services/youtube.js';
+import { searchVideo, getChannelInfo, listChannelVideos } from './services/youtube.js';
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import {
   registerAppTool,
@@ -27,6 +27,7 @@ const server = new McpServer({
 const resourceUri = "ui://get-time/mcp-app.html";
 
 const videoResourceUri = "ui://get-video/video-render.html";
+const channelResourceUri = "ui://get-channel/channel-profile.html";
 
 // Register the tool that returns the current time
 registerAppTool(
@@ -116,6 +117,86 @@ registerAppResource(
       ],
     };
   },
+);
+
+
+// Register the tool that gets channel info
+registerAppTool(
+  server,
+  "get-channel",
+  {
+    title: "Get YouTube Channel",
+    description: "Gets information about a YouTube channel including avatar, description, subscriber count, and video count.",
+    inputSchema: z.object({
+      channelIdentifier: z.string().describe("Channel ID (UC...), handle (@name), or channel name"),
+    }),
+    _meta: { ui: { resourceUri: channelResourceUri } },
+  },
+  async ({ channelIdentifier }) => {
+    const channel = await getChannelInfo(channelIdentifier);
+    
+    if (!channel) {
+      return {
+        content: [{ type: "text", text: JSON.stringify({ error: "Channel not found" }) }],
+      };
+    }
+    
+    return {
+      content: [{ type: "text", text: JSON.stringify(channel) }],
+    };
+  },
+);
+
+// Register the resource that serves the channel profile HTML
+registerAppResource(
+  server,
+  channelResourceUri,
+  channelResourceUri,
+  { mimeType: RESOURCE_MIME_TYPE },
+  async () => {
+    const html = await fs.readFile(
+      path.join(import.meta.dirname, "..", "dist", "src", "apps", "channel-profile", "index.html"),
+      "utf-8",
+    );
+    return {
+      contents: [
+        { uri: channelResourceUri, mimeType: RESOURCE_MIME_TYPE, text: html },
+      ],
+    };
+  },
+);
+
+
+// Register the tool to get the latest video from a channel
+server.tool(
+  "get-latest-video",
+  "Gets the most recent video from a YouTube channel",
+  z.object({
+    channelIdentifier: z.string().describe("Channel ID (UC...), handle (@name), or channel name"),
+  }),
+  async (params, extra) => {
+    console.log("get-latest-video params:", JSON.stringify(params, null, 2));
+    console.log("get-latest-video extra:", JSON.stringify(extra, null, 2));
+    const { channelIdentifier } = params;
+    const videos = await listChannelVideos(channelIdentifier, 1);
+    
+    if (!videos || videos.length === 0) {
+      return {
+        content: [{ type: "text", text: JSON.stringify({ error: "No video found" }) }],
+      };
+    }
+    
+    const video = videos[0];
+    return {
+      content: [{ type: "text", text: JSON.stringify({
+        videoId: video.id,
+        title: video.title,
+        thumbnailBase64: video.thumbnailBase64,
+        channelTitle: video.channelTitle,
+        publishedAt: video.publishedAt,
+      }) }],
+    };
+  }
 );
 
 

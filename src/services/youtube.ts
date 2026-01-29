@@ -68,6 +68,11 @@ export async function listChannelVideos(
   channelIdentifier: string,
   maxResults: number = 10
 ): Promise<VideoResult[]> {
+  // Validar que channelIdentifier no sea undefined o vacío
+  if (!channelIdentifier) {
+    return [];
+  }
+  
   // Primero, obtener el channelId si no es un ID
   let channelId = channelIdentifier;
   
