@@ -109,10 +109,10 @@ if (lastVideoBtn) {
         videoContent.innerHTML = '<div class="loading"><div class="spinner"></div><p>Buscando último vídeo...</p></div>';
         
         try {
-            // Call get-latest-video tool with the channel ID
+            // Call get-latest-video tool with the channel identifier
             const result = await app.callServerTool({
                 name: "get-latest-video",
-                arguments: { channelId: channelData.id },
+                arguments: { channelIdentifier: channelData.id },
             });
             
             const rawText = result.content?.find((c) => c.type === "text")?.text ?? "";

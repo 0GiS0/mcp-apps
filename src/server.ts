@@ -168,16 +168,17 @@ registerAppResource(
 
 
 // Register the tool to get the latest video from a channel
-server.tool(
+server.registerTool(
   "get-latest-video",
-  "Gets the most recent video from a YouTube channel",
-  z.object({
-    channelIdentifier: z.string().describe("Channel ID (UC...), handle (@name), or channel name"),
-  }),
-  async (params, extra) => {
-    console.log("get-latest-video params:", JSON.stringify(params, null, 2));
-    console.log("get-latest-video extra:", JSON.stringify(extra, null, 2));
-    const { channelIdentifier } = params;
+  {
+    title: "Get Latest Video",
+    description: "Gets the most recent video from a YouTube channel",
+    inputSchema: z.object({
+      channelIdentifier: z.string().describe("Channel ID (UC...), handle (@name), or channel name"),
+    }),
+  },
+  async ({ channelIdentifier }) => {
+    console.log("get-latest-video params:", JSON.stringify({ channelIdentifier }, null, 2));
     const videos = await listChannelVideos(channelIdentifier, 1);
     
     if (!videos || videos.length === 0) {
