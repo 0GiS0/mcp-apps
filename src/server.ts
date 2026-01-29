@@ -1,0 +1,137 @@
+// src/server.ts
+console.log("Starting MCP App server...");
+
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import {
+  registerAppTool,
+  registerAppResource,
+  RESOURCE_MIME_TYPE,
+} from "@modelcontextprotocol/ext-apps/server";
+import cors from "cors";
+import express from "express";
+import fs from "node:fs/promises";
+import path from "node:path";
+
+const server = new McpServer({
+  name: "My MCP App Server",
+  version: "1.0.0",
+});
+
+// The ui:// scheme tells hosts this is an MCP App resource.
+// The path structure is arbitrary; organize it however makes sense for your app.
+const resourceUri = "ui://get-time/mcp-app.html";
+
+const videoResourceUri = "ui://get-video/video-render.html";
+
+// Register the tool that returns the current time
+registerAppTool(
+  server,
+  "get-time",
+  {
+    title: "Get Time",
+    description: "Returns the current server time.",
+    inputSchema: {},
+    _meta: { ui: { resourceUri } },
+  },
+  async () => {
+    const time = new Date().toISOString();
+    return {
+      content: [{ type: "text", text: time }],
+    };
+  },
+);
+
+// Register the resource that serves the bundled HTML
+registerAppResource(
+  server,
+  resourceUri,
+  resourceUri,
+  { mimeType: RESOURCE_MIME_TYPE },
+  async () => {
+    const html = await fs.readFile(
+      path.join(import.meta.dirname, "..", "dist", "src", "apps", "mcp-app", "index.html"),
+      "utf-8",
+    );
+    return {
+      contents: [
+        { uri: resourceUri, mimeType: RESOURCE_MIME_TYPE, text: html },
+      ],
+    };
+  },
+);
+
+
+// Helper function to fetch YouTube thumbnail and convert to base64
+async function fetchThumbnailAsBase64(videoId: string): Promise<string> {
+  const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+  const response = await fetch(thumbnailUrl);
+  const arrayBuffer = await response.arrayBuffer();
+  const base64 = Buffer.from(arrayBuffer).toString('base64');
+  return `data:image/jpeg;base64,${base64}`;
+}
+
+// Register the tool that returns the latest video
+registerAppTool(
+  server,
+  "get-video",
+  {
+    title: "Get latest video from youtube channel",
+    description: "Returns the latest video from youtube channel.",
+    inputSchema: {},
+    _meta: { ui: { resourceUri: videoResourceUri } },
+  },
+  async () => {
+    const videoId = "2_MXlt-_898";
+    const title = "Cómo crear MCP Apps con VS Code";
+    const thumbnailBase64 = await fetchThumbnailAsBase64(videoId);
+    
+    // Devuelve JSON con videoId, título y thumbnail en base64
+    return {
+      content: [{ type: "text", text: JSON.stringify({ videoId, title, thumbnailBase64 }) }],
+    };
+  },
+);
+
+// Register the resource that serves the bundled HTML
+registerAppResource(
+  server,
+  videoResourceUri,
+  videoResourceUri,
+  { mimeType: RESOURCE_MIME_TYPE },
+  async () => {
+    const html = await fs.readFile(
+      path.join(import.meta.dirname, "..", "dist", "src", "apps", "video-render", "index.html"),
+      "utf-8",
+    );
+    return {
+      contents: [
+        { uri: videoResourceUri, mimeType: RESOURCE_MIME_TYPE, text: html },
+      ],
+    };
+  },
+);
+
+
+// Expose the MCP server over HTTP
+const expressApp = express();
+expressApp.use(cors());
+expressApp.use(express.json());
+
+expressApp.post("/mcp", async (req, res) => {
+  const transport = new StreamableHTTPServerTransport({
+    sessionIdGenerator: undefined,
+    enableJsonResponse: true,
+  });
+  res.on("close", () => transport.close());
+  await server.connect(transport);
+  await transport.handleRequest(req, res, req.body);
+});
+
+expressApp.listen(3001, (err) => {
+  if (err) {
+    console.error("Error starting server:", err);
+    process.exit(1);
+  }
+  console.log("Server listening on http://localhost:3001/mcp");
+});

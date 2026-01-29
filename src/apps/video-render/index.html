@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>YouTube video</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        padding: 16px;
+        margin: 0;
+      }
+      .video-card {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        border-radius: 12px;
+        text-decoration: none;
+        color: white;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .video-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(255, 0, 0, 0.3);
+      }
+      .thumbnail-container {
+        position: relative;
+        width: 160px;
+        height: 90px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #333;
+      }
+      .thumbnail-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .play-overlay {
+        display: none;
+      }
+      .video-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .video-title {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .video-id {
+        font-size: 12px;
+        color: #aaa;
+      }
+      .watch-text {
+        font-size: 14px;
+        color: #ff6b6b;
+        margin-top: 4px;
+      }
+      .subscribe-link {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 10px 20px;
+        background: #ff0000;
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-weight: 600;
+        transition: background 0.2s;
+      }
+      .subscribe-link:hover {
+        background: #cc0000;
+      }
+    </style>
+  </head>
+  <body>
+    <p><strong>Último vídeo de YouTube:</strong></p>
+    <a id="video-link" href="https://www.youtube.com/watch?v=2_MXlt-_898" target="_blank" class="video-card">
+      <div class="thumbnail-container">
+        <img id="video-thumbnail" src="" alt="Video thumbnail" />
+      </div>
+      <div class="video-info">
+        <span class="video-title" id="video-title">Cargando...</span>
+        <span class="video-id" id="video-id-display">ID: 2_MXlt-_898</span>
+        <span class="watch-text">▶ Ver en YouTube</span>
+      </div>
+    </a>
+    <p>
+      <a href="https://www.youtube.com/@yourchannelname?sub_confirmation=1" id="subscribe-link" class="subscribe-link">Suscríbete al canal</a>
+    </p>
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>
