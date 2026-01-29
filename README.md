@@ -13,8 +13,8 @@
 
 ¡Hola developer 👋🏻! En este repositorio encontrarás ejemplos de cómo crear MCP Apps utilizando el SDK de Model Context Protocol. Aprenderás a construir herramientas interactivas con interfaz visual que pueden ser consumidas por cualquier cliente MCP compatible.
 
-<a href="https://youtu.be/2_MXlt-_898">
-  <img src="https://img.youtube.com/vi/2_MXlt-_898/maxresdefault.jpg" alt="Cómo crear MCP Apps con VS Code" width="100%" />
+<a href="https://youtu.be/PENDIENTE">
+  <img src="https://img.youtube.com/vi/PENDIENTE/maxresdefault.jpg" alt="Cómo crear MCP Apps con VS Code" width="100%" />
 </a>
 
 ## 🚀 Características

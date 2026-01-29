@@ -1,7 +1,11 @@
 // src/server.ts
+import 'dotenv/config';
+
 console.log("Starting MCP App server...");
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from 'zod';
+import { searchVideo } from './services/youtube.js';
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import {
   registerAppTool,
@@ -62,33 +66,35 @@ registerAppResource(
 );
 
 
-// Helper function to fetch YouTube thumbnail and convert to base64
-async function fetchThumbnailAsBase64(videoId: string): Promise<string> {
-  const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
-  const response = await fetch(thumbnailUrl);
-  const arrayBuffer = await response.arrayBuffer();
-  const base64 = Buffer.from(arrayBuffer).toString('base64');
-  return `data:image/jpeg;base64,${base64}`;
-}
-
-// Register the tool that returns the latest video
+// Register the tool that searches for a video on YouTube
 registerAppTool(
   server,
   "get-video",
   {
-    title: "Get latest video from youtube channel",
-    description: "Returns the latest video from youtube channel.",
-    inputSchema: {},
+    title: "Search video on YouTube",
+    description: "Searches for a video on YouTube and returns its information.",
+    inputSchema: z.object({
+      query: z.string().describe("Search query for the video"),
+    }),
     _meta: { ui: { resourceUri: videoResourceUri } },
   },
-  async () => {
-    const videoId = "2_MXlt-_898";
-    const title = "Cómo crear MCP Apps con VS Code";
-    const thumbnailBase64 = await fetchThumbnailAsBase64(videoId);
+  async ({ query }) => {
+    const video = await searchVideo(query);
     
-    // Devuelve JSON con videoId, título y thumbnail en base64
+    if (!video) {
+      return {
+        content: [{ type: "text", text: JSON.stringify({ error: "No video found" }) }],
+      };
+    }
+    
     return {
-      content: [{ type: "text", text: JSON.stringify({ videoId, title, thumbnailBase64 }) }],
+      content: [{ type: "text", text: JSON.stringify({
+        videoId: video.id,
+        title: video.title,
+        thumbnailBase64: video.thumbnailBase64,
+        channelTitle: video.channelTitle,
+        publishedAt: video.publishedAt,
+      }) }],
     };
   },
 );
