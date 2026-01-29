@@ -1,6 +1,6 @@
 {
     "servers": {
-        "my-mcp-server": {
+        "youtube-mcp": {
             "url": "http://localhost:3001/mcp",
             "headers": {}
         }
