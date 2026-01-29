@@ -164,7 +164,10 @@ document.addEventListener("click", (event) => {
     const target = event.target as HTMLElement;
     const link = target.closest("a");
     
-    if (link && link.href && link.href !== "#") {
+    // 📋 Obtenemos el atributo href original (no la URL absoluta)
+    const hrefAttr = link?.getAttribute("href");
+    
+    if (link && hrefAttr && hrefAttr !== "#") {
         event.preventDefault(); // ⛔ Prevenimos la navegación por defecto
         app.openLink({ url: link.href }).catch((err) => {
             console.error("Failed to open link:", err);

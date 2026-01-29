@@ -18,7 +18,7 @@ app.ontoolresult = (result) => {
     
     try {
         // 🔄 Parseamos el JSON con los datos del vídeo
-        const { videoId, thumbnailBase64, title } = JSON.parse(rawText);
+        const { videoId, thumbnailBase64, title, channelId } = JSON.parse(rawText);
         
         if (videoId) {
             // 🔗 Construimos la URL del vídeo
@@ -50,6 +50,14 @@ app.ontoolresult = (result) => {
             const thumbnailEl = document.getElementById("video-thumbnail") as HTMLImageElement;
             if (thumbnailEl) {
                 thumbnailEl.src = thumbnailBase64;
+            }
+        }
+
+        if (channelId) {
+            // 🔔 Actualizamos el enlace de suscripción con el canal del vídeo
+            const subscribeLink = document.getElementById("subscribe-link") as HTMLAnchorElement;
+            if (subscribeLink) {
+                subscribeLink.href = `https://www.youtube.com/channel/${channelId}?sub_confirmation=1`;
             }
         }
     } catch (e) {
