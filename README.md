@@ -1,89 +1,88 @@
-# 🚀 MCP Apps en VS Code Insiders: crea y ejecuta tu primera app
+# 🚀 MCP Apps in VS Code Insiders: Create and Run Your First App
 
 <div align="center">
 
-[![YouTube Channel Subscribers](https://img.shields.io/youtube/channel/subscribers/UC140iBrEZbOtvxWsJ-Tb0lQ?style=for-the-badge&logo=youtube&logoColor=white&color=red)](https://www.youtube.com/c/GiselaTorres?sub_confirmation=1)
-[![GitHub followers](https://img.shields.io/github/followers/0GiS0?style=for-the-badge&logo=github&logoColor=white)](https://github.com/0GiS0)
-[![LinkedIn Follow](https://img.shields.io/badge/LinkedIn-Sígueme-blue?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/giselatorresbuitrago/)
-[![X Follow](https://img.shields.io/badge/X-Sígueme-black?style=for-the-badge&logo=x&logoColor=white)](https://twitter.com/0GiS0)
+[![YouTube Channel Subscribers](https://img.shields.io/youtube/channel/subscribers/UC140iBrEZbOtvxWsJ-Tb0lQ?style=for-the-badge&logo=youtube&logoColor=white&color=red)](https://www.youtube.com/c/GiselaTorres?sub_confirmation=1) [![GitHub followers](https://img.shields.io/github/followers/0GiS0?style=for-the-badge&logo=github&logoColor=white)](https://github.com/0GiS0) [![LinkedIn Follow](https://img.shields.io/badge/LinkedIn-Follow-blue?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/giselatorresbuitrago/) [![X Follow](https://img.shields.io/badge/X-Follow-black?style=for-the-badge&logo=x&logoColor=white)](https://twitter.com/0GiS0)
+
+**[🇪🇸 Leer en español](README.es.md)**
 
 </div>
 
 ---
 
-¡Hola developer 👋🏻! Este repo implementa un servidor MCP con herramientas para YouTube (get-video, get-channel, get-latest-video) y dos MC Apps (`video-render`, `channel-profile`) empaquetadas con Vite en un único HTML para mostrarlas en VS Code Insiders. Aprende a construir, servir y consumir MCP Apps ❤️
+Hey developer 👋🏻! This repo implements an MCP server with YouTube tools (get-video, get-channel, get-latest-video) and two MCP Apps (`video-render`, `channel-profile`) bundled with Vite into a single HTML file to display them in VS Code Insiders. Learn how to build, serve and consume MCP Apps ❤️
 
 <a href="https://youtu.be/AeaMNYddZTE">
-  <img src="https://img.youtube.com/vi/AeaMNYddZTE/maxresdefault.jpg" alt="🚀 MCP Apps en VS Code Insiders: crea y ejecuta tu primera app" width="100%" />
+  <img src="https://img.youtube.com/vi/AeaMNYddZTE/maxresdefault.jpg" alt="🚀 MCP Apps in VS Code Insiders: Create and Run Your First App" width="100%" />
 </a>
 
-## 🚀 Características
+## 🚀 Features
 
-- **get-video**: Busca un vídeo en YouTube por query y devuelve título, descripción y thumbnail (base64) con UI `video-render`
-- **get-channel**: Obtiene info del canal (stats, thumbnail base64) y la muestra con UI `channel-profile`
-- **get-latest-video**: Devuelve el último vídeo de un canal (usado en `channel-profile`)
-- **Apps UI**:
-  - `video-render`: Renderiza tarjeta del vídeo con enlaces
-  - `channel-profile`: Renderiza perfil del canal y muestra el último vídeo
+- **get-video**: Searches for a video on YouTube by query and returns title, description and thumbnail (base64) with `video-render` UI
+- **get-channel**: Gets channel info (stats, base64 thumbnail) and displays it with `channel-profile` UI
+- **get-latest-video**: Returns the latest video from a channel (used in `channel-profile`)
+- **UI Apps**:
+  - `video-render`: Renders a video card with links
+  - `channel-profile`: Renders channel profile and shows the latest video
 
-## 📋 Requisitos
+## 📋 Requirements
 
 - Node.js 18+
-- npm o yarn
-- Clave de YouTube Data API v3 (`YOUTUBE_API_KEY`)
+- npm or yarn
+- YouTube Data API v3 key (`YOUTUBE_API_KEY`)
 
-## 🛠️ Instalación
+## 🛠️ Installation
 
 ```bash
-# Clonar el repositorio
+# Clone the repository
 git clone https://github.com/0GiS0/mcp-apps.git
 cd mcp-apps
 
-# Instalar dependencias
+# Install dependencies
 npm install
 
-# Configurar entorno
+# Configure environment
 cp .env-sample .env
-# Edita .env y define YOUTUBE_API_KEY
+# Edit .env and set your YOUTUBE_API_KEY
 ```
 
-## 🏗️ Estructura del proyecto
+## 🏗️ Project Structure
 
 ```
 src/
-├── server.ts              # Servidor MCP con Express y herramientas YouTube
+├── server.ts              # MCP Server with Express and YouTube tools
 ├── services/
-│   └── youtube.ts         # Lógica de integración con YouTube Data API
+│   └── youtube.ts         # YouTube Data API integration logic
 └── apps/
-    ├── channel-profile/   # UI perfil de canal
+    ├── channel-profile/   # Channel profile UI
     │   ├── index.html
     │   ├── app.ts
     │   └── styles.css
-    └── video-render/      # UI renderizador de vídeos
+    └── video-render/      # Video renderer UI
         ├── index.html
         ├── app.ts
         └── styles.css
 ```
 
-## 🔧 Uso
+## 🔧 Usage
 
-### Compilar las apps
+### Build the apps
 
 ```bash
 npm run build
 ```
 
-### Iniciar el servidor MCP
+### Start the MCP server
 
 ```bash
 npm run serve
 ```
 
-El servidor se iniciará en `http://localhost:3001/mcp`
+The server will start at `http://localhost:3001/mcp`
 
-### Configurar en VS Code
+### Configure in VS Code
 
-Añade la siguiente configuración en tu archivo `.vscode/mcp.json`:
+Add the following configuration to your `.vscode/mcp.json` file:
 
 ```json
 {
@@ -95,23 +94,23 @@ Añade la siguiente configuración en tu archivo `.vscode/mcp.json`:
 }
 ```
 
-## 📦 Dependencias principales
+## 📦 Main Dependencies
 
-- `@modelcontextprotocol/sdk` - SDK del Model Context Protocol
-- `@modelcontextprotocol/ext-apps` - Extensión para crear MCP Apps
-- `express` - Servidor HTTP
-- `cors` - Middleware CORS (runtime)
-- `vite` + `vite-plugin-singlefile` - Bundling de las apps
+- `@modelcontextprotocol/sdk` - Model Context Protocol SDK
+- `@modelcontextprotocol/ext-apps` - Extension for creating MCP Apps
+- `express` - HTTP Server
+- `cors` - CORS Middleware (runtime)
+- `vite` + `vite-plugin-singlefile` - App bundling
 
-## 🌐 Sígueme en Mis Redes Sociales
+## 🌐 Follow Me on Social Media
 
-Si te ha gustado este proyecto y quieres ver más contenido como este, no olvides suscribirte a mi canal de YouTube y seguirme en mis redes sociales:
+If you liked this project and want to see more content like this, don't forget to subscribe to my YouTube channel and follow me on social media:
 
 <div align="center">
 
 [![YouTube Channel Subscribers](https://img.shields.io/youtube/channel/subscribers/UC140iBrEZbOtvxWsJ-Tb0lQ?style=for-the-badge&logo=youtube&logoColor=white&color=red)](https://www.youtube.com/c/GiselaTorres?sub_confirmation=1)
 [![GitHub followers](https://img.shields.io/github/followers/0GiS0?style=for-the-badge&logo=github&logoColor=white)](https://github.com/0GiS0)
-[![LinkedIn Follow](https://img.shields.io/badge/LinkedIn-Sígueme-blue?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/giselatorresbuitrago/)
-[![X Follow](https://img.shields.io/badge/X-Sígueme-black?style=for-the-badge&logo=x&logoColor=white)](https://twitter.com/0GiS0)
+[![LinkedIn Follow](https://img.shields.io/badge/LinkedIn-Follow-blue?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/giselatorresbuitrago/)
+[![X Follow](https://img.shields.io/badge/X-Follow-black?style=for-the-badge&logo=x&logoColor=white)](https://twitter.com/0GiS0)
 
 </div>
